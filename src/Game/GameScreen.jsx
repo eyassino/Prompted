@@ -56,7 +56,7 @@ export default function GameScreen({
     const [badVote, setBadVote] = useState(false);
     const [waiting, setWaiting] = useState(false);
     const [tickingPlayed, setTickingPlayed] = useState(false);
-    const [isMobile] = useState(window.innerWidth <= 768);
+    const [isMobile] = useState(window.innerWidth <= 1000);
 
     //counters
     const [voteCounts, setVoteCounts] = useState({});
@@ -283,7 +283,7 @@ export default function GameScreen({
                     </div>
                 ) : null}
 
-                <Grid container spacing={1} sx={{justifyContent: "center", alignItems: "center", maxWidth: "60%"}}>
+                <Grid container spacing={1} sx={{justifyContent: "center", alignItems: "center", maxWidth: "60%", paddingBottom: 2 + "em"}}>
                     {players.map((p) => (
                         <Card
                             sx={{ overflow: "visible" }}
@@ -293,7 +293,7 @@ export default function GameScreen({
                         >
                             <Badge badgeContent={p.score} color="secondary" anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} showZero={true}>
                                 <CardContent>
-                                    <Typography style={{ color: p.leader ? "black" : "white" }}>
+                                    <Typography className="player-name" style={{ color: p.leader ? "black" : "white" }}>
                                         {p.name}
                                     </Typography>
                                 </CardContent>

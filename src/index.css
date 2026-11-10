@@ -202,6 +202,28 @@ button:focus-visible {
     border-radius: 12px;
 }
 
+.player-card .MuiBadge-root {
+    max-width: 100%;
+}
+
+.player-card .MuiCardContent-root {
+    overflow: hidden;
+    min-width: 0;
+}
+
+.player-name {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.player-name::-webkit-scrollbar {
+    display: none;
+}
+
 .player-card.ready-glow {
     box-shadow:
             0 0 10px rgba(122, 252, 255, 0.5),
@@ -279,6 +301,25 @@ button:focus-visible {
         width: 100%;
         height: 30%;
         bottom: 0;
+    }
+
+    .chat-toggle-btn {
+        position: absolute;
+        left: 80%;
+        top: 60%;
+        z-index: 1001;
+        background-color: rgba(44, 14, 56, 0.9) !important;
+        border: 2px solid purple;
+    }
+
+    .chat-close-btn {
+        position: absolute;
+        width: 3rem;
+        height: 3rem;
+        left: 80%;
+        z-index: 1001;
+        background-color: rgba(44, 14, 56, 0.9) !important;
+        border: 2px solid purple;
     }
 
     .center-container {

@@ -43,7 +43,7 @@ export default function App() {
     const [playDCSound] = useSound(dcSound, { volume: 0.3 });
     const [publicLobbies, setPublicLobbies] = useState([]);
     const [privateLobby, setPrivateLobby] = useState(false);
-    const [isMobile] = useState(window.innerWidth <= 768);
+    const [isMobile] = useState(window.innerWidth <= 1000);
 
     // On first load: get or create a persistent playerId
     useEffect(() => {
@@ -503,7 +503,7 @@ export default function App() {
                                       >
                                     <CardContent>
                                         <Typography style={{ color: p.leader ? "black" : "white" }}>
-                                            {p.name}
+                                            <span className="player-name">{p.name}</span>
                                             <br/>
                                             <span style={{color: p.ready ? "green" : "darkred"}} >{p.ready ? "Ready" : "Not ready"} </span>
                                         </Typography>
