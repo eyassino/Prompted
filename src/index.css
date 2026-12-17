@@ -102,7 +102,7 @@ button:focus-visible {
     border-radius: 10px;
     border: 2px solid purple;
     color: white;
-    background: #2c0e38;
+    background-color: rgba(44, 14, 56, 0.7);
 }
 
 .game-title {
@@ -112,7 +112,7 @@ button:focus-visible {
     text-align: center;
     margin-top: 100px;
     background: linear-gradient(90deg, #782699, #7afcff);
-    -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
     text-shadow: 0 0 5px rgba(120, 38, 153, 0.3), 0 0 10px rgba(122,252,255,0.2);
     transition: text-shadow 0.1s ease;
@@ -120,6 +120,14 @@ button:focus-visible {
 
 .inputField {
     color: white;
+}
+
+.guide-body p {
+    margin: 0 0 1em;
+}
+
+.guide-body p:last-child {
+    margin-bottom: 0;
 }
 
 .popup {
@@ -136,6 +144,22 @@ button:focus-visible {
     font-size: calc(4px + 2vmin);
     user-select:none !important;
     backdrop-filter: blur(10px);
+}
+
+.popup-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1em;
+    margin-bottom: 0.75em;
+}
+
+.popup-title {
+    margin: 0;
+    flex: 1;
+    min-width: 0;
+    font-size: 1.25em;
+    line-height: 1.2;
 }
 
 .fadeUp {
@@ -176,6 +200,28 @@ button:focus-visible {
 .player-card {
     transition: box-shadow 0.25s ease, transform 0.25s ease, outline-color 0.25s ease;
     border-radius: 12px;
+}
+
+.player-card .MuiBadge-root {
+    max-width: 100%;
+}
+
+.player-card .MuiCardContent-root {
+    overflow: hidden;
+    min-width: 0;
+}
+
+.player-name {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.player-name::-webkit-scrollbar {
+    display: none;
 }
 
 .player-card.ready-glow {
@@ -241,4 +287,113 @@ button:focus-visible {
 
 .player-card-box .MuiCard-root {
     display: inline-block;
+}
+
+.score-screen {
+    width: min(500px, 100%);
+    margin: 2em auto 0.5em;
+    box-sizing: border-box;
+}
+
+.score-callout {
+    text-align: center;
+    color: #ffd700;
+    margin-top: 12px;
+    padding: 0 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.score-actions {
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5em;
+}
+
+.score-keep {
+    width: 50%;
+    margin-top: 1em;
+    display: flex;
+    justify-content: flex-end;
+}
+
+/* CSS for mobile devices */
+@media (max-width: 1000px) {
+
+    .game-title {
+        font-size: 2.5rem;
+    }
+
+    .chat {
+        font-size: calc(1px + 4vmin);
+        width: 100%;
+        height: 30%;
+        bottom: 0;
+    }
+
+    .chat-toggle-btn {
+        position: absolute;
+        left: 80%;
+        top: 60%;
+        z-index: 1001;
+        background-color: rgba(44, 14, 56, 0.9) !important;
+        border: 2px solid purple;
+    }
+
+    .chat-close-btn {
+        position: absolute;
+        width: 3rem;
+        height: 3rem;
+        left: 80%;
+        z-index: 1001;
+        background-color: rgba(44, 14, 56, 0.9) !important;
+        border: 2px solid purple;
+    }
+
+    .center-container {
+        width: 100%;
+    }
+
+    .player-card {
+        width: clamp(1rem, 5rem, 10rem);
+        margin: 0.2rem !important;
+    }
+
+    .room-code-static {
+        position: static;
+        font-size: 1.75rem;
+        margin: 0.75rem 0 0;
+        text-align: center;
+    }
+
+    .score-screen {
+        width: 100%;
+        margin: 0.25em 0 0.5em;
+        padding: 0 0.75rem;
+    }
+
+    .score-actions,
+    .score-keep {
+        width: 100%;
+        padding: 0 0.75rem;
+        box-sizing: border-box;
+    }
+
+    .score-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .score-actions .MuiButton-root,
+    .score-actions .MuiBadge-root {
+        width: 100%;
+    }
+
+    .score-keep {
+        justify-content: center;
+        margin-bottom: 1.5rem;
+    }
+
 }

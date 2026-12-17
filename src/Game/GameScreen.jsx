@@ -56,6 +56,7 @@ export default function GameScreen({
     const [badVote, setBadVote] = useState(false);
     const [waiting, setWaiting] = useState(false);
     const [tickingPlayed, setTickingPlayed] = useState(false);
+    const [isMobile] = useState(window.innerWidth <= 1000);
 
     //counters
     const [voteCounts, setVoteCounts] = useState({});
@@ -256,7 +257,10 @@ export default function GameScreen({
 
     return (
         <React.Fragment>
-            <div className="game-title" style={{position: "absolute", bottom: "5%", left: "3%", fontSize: "3rem"}}>{roomCode}</div>
+            <div
+                className={`game-title${isMobile && phase === "done" ? " room-code-static" : ""}`}
+                style={isMobile && phase === "done" ? undefined : {position: "absolute", bottom: "5%", left: "3%", fontSize: "3rem"}}
+            >{roomCode}</div>
             <div className="main-body">
 
                 {showTimerBar ? (
@@ -282,7 +286,7 @@ export default function GameScreen({
                     </div>
                 ) : null}
 
-                <Grid container spacing={1} sx={{justifyContent: "center", alignItems: "center", maxWidth: "60%"}}>
+                <Grid container spacing={1} sx={{justifyContent: "center", alignItems: "center", maxWidth: "60%", paddingBottom: 2 + "em"}}>
                     {players.map((p) => (
                         <Card
                             sx={{ overflow: "visible" }}
@@ -292,7 +296,7 @@ export default function GameScreen({
                         >
                             <Badge badgeContent={p.score} color="secondary" anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }} showZero={true}>
                                 <CardContent>
-                                    <Typography style={{ color: p.leader ? "black" : "white" }}>
+                                    <Typography className="player-name" style={{ color: p.leader ? "black" : "white" }}>
                                         {p.name}
                                     </Typography>
                                 </CardContent>
@@ -317,17 +321,18 @@ export default function GameScreen({
                                             borderColor: "rgb(209, 44, 205)",
                                         },
                                     },
-                                    width: "50%"
+                                    width: isMobile ? "75%" : "50%"
                                 }}
                                 color="secondary"
                                 variant="outlined"
-                                style={{marginBottom: 1 + 'em', marginTop: 1 + 'em'}}
+                                style={{marginBottom: isMobile ? 2 + 'em' : 1 + 'em', marginTop: 1 + 'em'}}
                                 value={prompt}
                                 label={altMode ? "Prompt" : "Regular Prompt"}
                                 error={badPrompt}
                                 helperText={badPrompt ? prompt.length > 115 ? "Enter a shorter prompt" : "Enter a prompt" : ""}
                                 slotProps={{ htmlInput: { maxLength: 115 } }}
                                 onChange={(e) => setPrompt(e.target.value)}
+                                multiline
                             />
                             {!altMode ? (
                                 <TextField
@@ -344,7 +349,7 @@ export default function GameScreen({
                                                 borderColor: "rgb(209, 44, 205)",
                                             },
                                         },
-                                        width: "50%"
+                                        width: isMobile ? "75%" : "50%"
                                     }}
                                     color="secondary"
                                     variant="outlined"
@@ -355,9 +360,10 @@ export default function GameScreen({
                                     helperText={badImpPrompt ? impPrompt.length > 115 ? "Enter a shorter prompt" : "Enter an imposter prompt" : ""}
                                     slotProps={{ htmlInput: { maxLength: 115 } }}
                                     onChange={(e) => setImpPrompt(e.target.value)}
+                                    multiline
                                 />
                             ) : null}
-                            <div style={{width: "50%"}}>
+                            <div style={{width: isMobile ? "90%" : "50%"}}>
                                 <Button
                                     sx={{
                                         float: "left"
@@ -385,8 +391,8 @@ export default function GameScreen({
                 ) : null}
                 {phase === "answer" ? (
                     !waiting ? (
-                    <div style={{width: "40%",marginTop: 4 + "em"}}>
-                        <div style={{width: "100%"}}>
+                    <div style={{width: isMobile ? "75%" : "40%",marginTop: 4 + "em"}}>
+                        <div style={{width: "100%", fontSize : isMobile ? "1.5em" : "1em"}}>
                             {currentPrompt}
                         </div>
                         <div style={{marginTop: 1 + "em"}}>
@@ -415,6 +421,7 @@ export default function GameScreen({
                                 slotProps={{ htmlInput: { maxLength: 115 } }}
                                 onChange={e => setPlayerAnswer(e.target.value)}
                                 label="Your answer"
+                                multiline
                             />
                             <Button
                                 sx={{
@@ -433,7 +440,7 @@ export default function GameScreen({
                 ): null}
                 {phase === "voting" ? (
                     <div className="center-container">
-                        <div style={{border: "2px dashed purple", padding: 1 + "em"}}>
+                        <div style={{border: "2px dashed purple", padding: 1 + "em", marginLeft: 1 + 'em', marginRight: 1 + 'em'}}>
                             <div>{waiting ? "Voted! Waiting for everyone to finish voting..." : "Discuss! who do you think the imposter is?"}</div>
                             <br/>
                             <div><strong>The prompt was:</strong> {currentPrompt} </div>
@@ -474,6 +481,7 @@ export default function GameScreen({
                                         votePlayer(e, "0");
                                 }}
                             >
+                                {altMode ? (
                                 <Badge badgeContent={voteCounts["0"]} color="secondary" anchorOrigin={{ vertical: 'top', horizontal: 'right' }} sx={{minWidth: "100%"}}>
                                     <CardContent>
                                         <Typography sx={{ color: "white", textAlign: "center"}}>
@@ -481,6 +489,7 @@ export default function GameScreen({
                                         </Typography>
                                     </CardContent>
                                 </Badge>
+                                ) : null}
                             </Card>
                         </Stack>
                         {!waiting ? (
@@ -642,40 +651,45 @@ export default function GameScreen({
                                 p.score === maxScore ? "#ffd700" : "#782699"
                             );
 
+                            const categoryAxis = {
+                                data: names,
+                                tickLabelStyle: { fill: "white", fontSize: isMobile ? 12 : 14 },
+                                labelStyle: { fill: "white" },
+                                ...(isMobile ? { width: 108 } : {}),
+                                colorMap: {
+                                    type: "ordinal",
+                                    values: names,
+                                    colors: barColors,
+                                },
+                            };
+
                             return (
-                                <div style={{ maxWidth: 500, margin: "2em auto" }}>
+                                <div className="score-screen">
                                     <BarChart
-                                        xAxis={[
-                                            {
-                                                data: names,
-                                                tickLabelStyle: { fill: "white" },
-                                                labelStyle: { fill: "white" },
-                                                colorMap: {
-                                                    type: "ordinal",
-                                                    values: names,
-                                                    colors: barColors,
-                                                },
-                                            }
-                                        ]}
-                                        yAxis={[{ position: 'none' }]}
-                                        series={[
-                                            {
-                                                data: scores
-                                            }
-                                        ]}
-                                        borderRadius={40}
-                                        height={300}
+                                        layout={isMobile ? "horizontal" : "vertical"}
+                                        xAxis={isMobile ? [{ tickLabelStyle: { fill: "white", fontSize: 12 } }] : [categoryAxis]}
+                                        yAxis={isMobile ? [categoryAxis] : [{ position: 'none' }]}
+                                        series={[{
+                                            data: scores,
+                                            ...(isMobile ? { barLabel: "value", barLabelPlacement: "outside" } : {})
+                                        }]}
+                                        borderRadius={isMobile ? 8 : 40}
+                                        height={isMobile ? Math.max(220, names.length * 56) : 300}
+                                        margin={isMobile ? { left: 4, right: 36, top: 8, bottom: 28 } : undefined}
                                         sx={{
+                                            width: "100%",
                                             "& .MuiChartsAxis-tickLabel": { fill: "white" },
+                                            "& .MuiChartsAxis-line, & .MuiChartsAxis-tick": { stroke: "rgba(255,255,255,0.35)" },
+                                            "& .MuiBarLabel-root": { fill: "white", fontSize: 12 },
                                             "& .MuiChartsLegend-label": { color: "white" }
                                         }}
                                     />
-                                    <div style={{textAlign: "center", color: "#ffd700", marginTop: 12}}>
+                                    <div className="score-callout">
                                         Winner{players.filter(p=>p.score===maxScore).length > 1 ? "s" : ""}:{" "}
                                         {players.filter(p=>p.score===maxScore).map(p=>p.name).join(", ")}
                                     </div>
                                     {players.filter(p=>p.miniGameScore===maxMiniScore).length > 0 ? (
-                                        <div style={{textAlign: "center", color: "#ffd700", marginTop: 12}}>
+                                        <div className="score-callout">
                                             Best decoder{players.filter(p=>p.miniGameScore===maxMiniScore).length > 1 ? "s" : ""}:{" "}
                                             {players.filter(p=>p.miniGameScore===maxMiniScore).map(p=>p.name).join(", ")}
                                         </div>
@@ -683,11 +697,8 @@ export default function GameScreen({
                                 </div>
                             );
                         })()}
-                        <div style={{width: "50%"}}>
+                        <div className="score-actions">
                             <Button
-                                sx={{
-                                    float: "left"
-                                }}
                                 color="secondary"
                                 variant="outlined"
                                 onClick={() => {
@@ -695,19 +706,17 @@ export default function GameScreen({
                                     onLeaveLobby?.();
                                 }}
                             >Leave Lobby</Button>
-                            <div style={{float: "right"}}>
-                                <Badge badgeContent={playAgainCount} color="secondary" anchorOrigin={{ vertical: "top", horizontal: "right"}}>
-                                    <Button
-                                        color="secondary"
-                                        variant="outlined"
-                                        onClick={handlePlayAgain}
-                                    >
-                                        Play again
-                                    </Button>
-                                </Badge>
-                            </div>
+                            <Badge badgeContent={playAgainCount} color="secondary" anchorOrigin={{ vertical: "top", horizontal: "right"}}>
+                                <Button
+                                    color="secondary"
+                                    variant="outlined"
+                                    onClick={handlePlayAgain}
+                                >
+                                    Play again
+                                </Button>
+                            </Badge>
                         </div>
-                        <div style={{width: "50%", marginTop: 1 + "em"}}>
+                        <div className="score-keep">
                             <FormControlLabel
                                 control={
                                     <Switch
@@ -723,7 +732,6 @@ export default function GameScreen({
                                 label="Keep scores?"
                                 labelPlacement="top"
                                 sx={{
-                                    float: "right",
                                     ".MuiFormControlLabel-label": {
                                         color: keepScores ? "purple" : "white"
                                     }
