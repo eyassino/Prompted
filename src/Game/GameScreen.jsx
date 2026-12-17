@@ -257,7 +257,10 @@ export default function GameScreen({
 
     return (
         <React.Fragment>
-            <div className="game-title" style={{position: "absolute", bottom: "5%", left: "3%", fontSize: "3rem"}}>{roomCode}</div>
+            <div
+                className={`game-title${isMobile && phase === "done" ? " room-code-static" : ""}`}
+                style={isMobile && phase === "done" ? undefined : {position: "absolute", bottom: "5%", left: "3%", fontSize: "3rem"}}
+            >{roomCode}</div>
             <div className="main-body">
 
                 {showTimerBar ? (
@@ -648,40 +651,45 @@ export default function GameScreen({
                                 p.score === maxScore ? "#ffd700" : "#782699"
                             );
 
+                            const categoryAxis = {
+                                data: names,
+                                tickLabelStyle: { fill: "white", fontSize: isMobile ? 12 : 14 },
+                                labelStyle: { fill: "white" },
+                                ...(isMobile ? { width: 108 } : {}),
+                                colorMap: {
+                                    type: "ordinal",
+                                    values: names,
+                                    colors: barColors,
+                                },
+                            };
+
                             return (
-                                <div style={{ maxWidth: 500, margin: "2em auto" }}>
+                                <div className="score-screen">
                                     <BarChart
-                                        xAxis={[
-                                            {
-                                                data: names,
-                                                tickLabelStyle: { fill: "white" },
-                                                labelStyle: { fill: "white" },
-                                                colorMap: {
-                                                    type: "ordinal",
-                                                    values: names,
-                                                    colors: barColors,
-                                                },
-                                            }
-                                        ]}
-                                        yAxis={[{ position: 'none' }]}
-                                        series={[
-                                            {
-                                                data: scores
-                                            }
-                                        ]}
-                                        borderRadius={40}
-                                        height={300}
+                                        layout={isMobile ? "horizontal" : "vertical"}
+                                        xAxis={isMobile ? [{ tickLabelStyle: { fill: "white", fontSize: 12 } }] : [categoryAxis]}
+                                        yAxis={isMobile ? [categoryAxis] : [{ position: 'none' }]}
+                                        series={[{
+                                            data: scores,
+                                            ...(isMobile ? { barLabel: "value", barLabelPlacement: "outside" } : {})
+                                        }]}
+                                        borderRadius={isMobile ? 8 : 40}
+                                        height={isMobile ? Math.max(220, names.length * 56) : 300}
+                                        margin={isMobile ? { left: 4, right: 36, top: 8, bottom: 28 } : undefined}
                                         sx={{
+                                            width: "100%",
                                             "& .MuiChartsAxis-tickLabel": { fill: "white" },
+                                            "& .MuiChartsAxis-line, & .MuiChartsAxis-tick": { stroke: "rgba(255,255,255,0.35)" },
+                                            "& .MuiBarLabel-root": { fill: "white", fontSize: 12 },
                                             "& .MuiChartsLegend-label": { color: "white" }
                                         }}
                                     />
-                                    <div style={{textAlign: "center", color: "#ffd700", marginTop: 12}}>
+                                    <div className="score-callout">
                                         Winner{players.filter(p=>p.score===maxScore).length > 1 ? "s" : ""}:{" "}
                                         {players.filter(p=>p.score===maxScore).map(p=>p.name).join(", ")}
                                     </div>
                                     {players.filter(p=>p.miniGameScore===maxMiniScore).length > 0 ? (
-                                        <div style={{textAlign: "center", color: "#ffd700", marginTop: 12}}>
+                                        <div className="score-callout">
                                             Best decoder{players.filter(p=>p.miniGameScore===maxMiniScore).length > 1 ? "s" : ""}:{" "}
                                             {players.filter(p=>p.miniGameScore===maxMiniScore).map(p=>p.name).join(", ")}
                                         </div>
@@ -689,11 +697,8 @@ export default function GameScreen({
                                 </div>
                             );
                         })()}
-                        <div style={{width: "50%"}}>
+                        <div className="score-actions">
                             <Button
-                                sx={{
-                                    float: "left"
-                                }}
                                 color="secondary"
                                 variant="outlined"
                                 onClick={() => {
@@ -701,19 +706,17 @@ export default function GameScreen({
                                     onLeaveLobby?.();
                                 }}
                             >Leave Lobby</Button>
-                            <div style={{float: "right"}}>
-                                <Badge badgeContent={playAgainCount} color="secondary" anchorOrigin={{ vertical: "top", horizontal: "right"}}>
-                                    <Button
-                                        color="secondary"
-                                        variant="outlined"
-                                        onClick={handlePlayAgain}
-                                    >
-                                        Play again
-                                    </Button>
-                                </Badge>
-                            </div>
+                            <Badge badgeContent={playAgainCount} color="secondary" anchorOrigin={{ vertical: "top", horizontal: "right"}}>
+                                <Button
+                                    color="secondary"
+                                    variant="outlined"
+                                    onClick={handlePlayAgain}
+                                >
+                                    Play again
+                                </Button>
+                            </Badge>
                         </div>
-                        <div style={{width: "50%", marginTop: 1 + "em"}}>
+                        <div className="score-keep">
                             <FormControlLabel
                                 control={
                                     <Switch
@@ -729,7 +732,6 @@ export default function GameScreen({
                                 label="Keep scores?"
                                 labelPlacement="top"
                                 sx={{
-                                    float: "right",
                                     ".MuiFormControlLabel-label": {
                                         color: keepScores ? "purple" : "white"
                                     }

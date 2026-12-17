@@ -289,6 +289,36 @@ button:focus-visible {
     display: inline-block;
 }
 
+.score-screen {
+    width: min(500px, 100%);
+    margin: 2em auto 0.5em;
+    box-sizing: border-box;
+}
+
+.score-callout {
+    text-align: center;
+    color: #ffd700;
+    margin-top: 12px;
+    padding: 0 0.75rem;
+    overflow-wrap: anywhere;
+}
+
+.score-actions {
+    width: 50%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 0.5em;
+}
+
+.score-keep {
+    width: 50%;
+    margin-top: 1em;
+    display: flex;
+    justify-content: flex-end;
+}
+
 /* CSS for mobile devices */
 @media (max-width: 1000px) {
 
@@ -329,6 +359,41 @@ button:focus-visible {
     .player-card {
         width: clamp(1rem, 5rem, 10rem);
         margin: 0.2rem !important;
+    }
+
+    .room-code-static {
+        position: static;
+        font-size: 1.75rem;
+        margin: 0.75rem 0 0;
+        text-align: center;
+    }
+
+    .score-screen {
+        width: 100%;
+        margin: 0.25em 0 0.5em;
+        padding: 0 0.75rem;
+    }
+
+    .score-actions,
+    .score-keep {
+        width: 100%;
+        padding: 0 0.75rem;
+        box-sizing: border-box;
+    }
+
+    .score-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .score-actions .MuiButton-root,
+    .score-actions .MuiBadge-root {
+        width: 100%;
+    }
+
+    .score-keep {
+        justify-content: center;
+        margin-bottom: 1.5rem;
     }
 
 }
